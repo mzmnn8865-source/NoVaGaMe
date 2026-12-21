@@ -1,0 +1,28 @@
+# ══════════════════════════════════════════════════════════════
+# هدرهای فایل‌های استاتیک (public/) — Cloudflare Workers Assets
+#
+# ⚠️ اگه یکی از این‌ها رو تغییر دادی، اون یکی رو هم آپدیت کن:  public/_headers  ⇄  server/config.js (SEC_HEADERS)
+#    (tests/headers-sync.test.mjs هم‌ترازی این دو را چک می‌کند)
+#
+# این فایل فقط روی فایل‌های استاتیک اعمال می‌شود. پاسخ‌های Worker (/api، /uploads، /healthz)
+# هدرها را از server/config.js می‌گیرند.
+# ══════════════════════════════════════════════════════════════
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# فایل‌ها نام ثابت دارند (بدون hash) → همیشه با ETag دوباره‌اعتبارسنجی شوند (۳۰۴ ارزان؛ درخواست استاتیک از سهمیه‌ی Worker کم نمی‌شود)
+/
+  Cache-Control: no-cache
+/*.html
+  Cache-Control: no-cache
+/*.js
+  Cache-Control: no-cache
+/*.css
+  Cache-Control: no-cache
